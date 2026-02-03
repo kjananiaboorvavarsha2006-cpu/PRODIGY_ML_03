@@ -1,133 +1,80 @@
-# PRODIGY_ML_03
-🍽️ Food Image Recognition & Calorie Estimation
-
-Task-05 | Machine Learning Project
-
+🐱🐶 Cat vs Dog Image Classification using SVM
 📌 Project Overview
 
-This project focuses on building a Machine Learning model that can recognize food items from images and estimate their calorie content.
-The system helps users track dietary intake and make informed food choices by combining image classification with nutritional estimation.
+This project implements a Cat vs Dog image classification system using Support Vector Machine (SVM). To improve speed and accuracy, Histogram of Oriented Gradients (HOG) feature extraction is used instead of raw pixel values.
 
-The model is trained on the Food-101 dataset, which contains 101 different food categories.
+The model is trained on the Kaggle Dogs vs Cats dataset and can efficiently classify images into Cat or Dog categories.
 
-🎯 Objectives
+🎯 Objective
 
-Recognize food items from input images
+To build an image classification model using SVM
 
-Classify food into one of 101 categories
+To preprocess image data and extract meaningful features
 
-Estimate calorie content based on predicted food class
-
-Apply supervised learning using CNN and transfer learning
-
-🧠 Machine Learning Approach
-
-Learning Type: Supervised Learning
-
-Model Used: Convolutional Neural Network (CNN)
-
-Technique: Transfer Learning (MobileNetV2)
-
-Loss Function: Sparse Categorical Cross-Entropy
-
-Evaluation Metric: Accuracy
+To evaluate the performance of the trained model
 
 📂 Dataset
 
-Name: Food-101
+Source: Kaggle – Dogs vs Cats Dataset
 
-Source: Kaggle
+Link: https://www.kaggle.com/c/dogs-vs-cats/data
 
-Link: https://www.kaggle.com/datasets/dansbecker/food-101
+Used File: train.zip
 
-Details:
+The dataset contains labeled images of cats and dogs in .jpg format
 
-101 food categories
+📁 Folder Structure:
 
-101,000 images
+SVM(Cat&Dog)/
+ ├── train/
+ │   ├── cat.0.jpg
+ │   ├── dog.0.jpg
+ │   └── ...
+ └── SVM.ipynb
+🧠 Methodology
 
-750 training images per class
+Load and preprocess images
 
-250 testing images per class
+Resize images to 64×64
+
+Convert images to grayscale
+
+Extract HOG features
+
+Split data into training and testing sets
+
+Train a Linear SVM classifier
+
+Evaluate the model using accuracy
 
 🛠️ Technologies Used
 
 Python
 
-TensorFlow & Keras
-
-TensorFlow Datasets
+OpenCV
 
 NumPy
 
-Pandas
+scikit-learn
 
-Matplotlib
+scikit-image
 
-OpenCV
+Jupyter Notebook
 
-⚙️ Project Workflow
+📊 Results
 
-Load and preprocess the Food-101 dataset
+Model achieves approximately 65–75% accuracy
 
-Resize and normalize images
+Efficient training time using HOG + LinearSVC
 
-Apply data batching and prefetching
+✅ Conclusion
 
-Build CNN using transfer learning
+This project demonstrates how traditional machine learning techniques like SVM, when combined with effective feature extraction methods such as HOG, can successfully perform image classification tasks with good accuracy and efficiency.
 
-Train and validate the model
+🚀 Future Improvements
 
-Predict food category from image
+Use more images for better accuracy
 
-Estimate calories using nutritional mapping
+Try different kernels or hyperparameter tuning
 
-🔥 Calorie Estimation Method
-
-The Food-101 dataset does not include calorie values.
-After food classification, calorie estimation is done using a predefined calorie mapping dictionary based on standard nutritional references.
-
-Example:
-
-Pizza → 266 kcal
-Burger → 295 kcal
-Salad → 152 kcal
-
-🧪 Sample Output
-
-Predicted Food: Pizza
-
-Estimated Calories: 266 kcal
-
-The output displays the food name along with its estimated calorie content.
-
-🚀 How to Run the Project
-
-Clone the repository
-
-git clone https://github.com/your-username/your-repo-name.git
-
-
-Install required libraries
-
-pip install tensorflow tensorflow-datasets numpy pandas matplotlib
-
-
-Run the Jupyter Notebook
-
-jupyter notebook
-
-📈 Future Enhancements
-
-Portion size estimation
-
-Regression-based calorie prediction
-
-Mobile/Web application integration
-
-Real-time food detection
-
-🏁 Conclusion
-
-This project demonstrates the application of machine learning and deep learning techniques to solve a real-world problem in health and nutrition.
-By combining image classification with calorie estimation, the system provides a practical solution for dietary tracking.
+Compare results with deep learning models (CNN)
